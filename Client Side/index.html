@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalRBasics-Client</title>
+
+    
+
+    <!--Sırasıyla SignalR ve JQuery'i projemize ekliyoruz(Sırası Çok Önemli)-->
+    <script src="js/signalr.min.js"></script>
+    <script src="js/jquery.min.js"></script>
+
+    <!--SignalR için kodlarımızı yazmaya başlıyoruz-->
+    <script>
+        //Sayfanın tamamı Hazırlandığında Direkt Çalışacak Kodlarımız
+            $(document).ready(()=>{
+                
+                //SignalR connectionu tanımlayacağız(const ile tanımlanma sebebi değişkeni değiştirmeyecek olmamız.)
+                const connection = new signalR.HubConnectionBuilder()
+                //Bağlanılacak Url
+                .withUrl("https://localhost:7101/chathub")
+                //Bağlantı Kesilirse Otomatik olarak tekrar bağlantı kurmaya çalışsın
+                .withAutomaticReconnect()
+                .build();
+
+                //Bağlantıyı Başlat
+                start()
+                
+                //Fonksiyonda kullanacağımız divimizi seçtik
+                const status = $("#status");
+                //Bağlantı tekrar kurulmaya çalışılırken ne yapsın?
+                connection.onreconnecting(error=>{
+                    status.removeClass();
+                    status.addClass("alert alert-warning col-5");
+                    status.html("Bağlantı Kuruluyor...");
+                    status.fadeIn(2000,()=>{
+                        setTimeout(()=>{status.fadeOut(2000);
+                        },2000)
+                    });
+                });
+
+                //Bağlantı tekrar kurulunca ne yapsın?
+                  connection.onreconnected(connectionId=>{
+                    status.removeClass();
+                    status.addClass("alert alert-success col-5");
+                    status.html("Bağlantı Kuruldu...");
+                    status.fadeIn(2000,()=>{
+                        setTimeout(()=>{status.fadeOut(2000);
+                        },2000)
+                    });
+                });
+
+                //Bağlantı kurulamazsa ne yapsın?
+                 connection.onclose(connectionId=>{
+                    status.removeClass();
+                    status.addClass("alert alert-danger col-5");
+                    status.html("Bağlantı Kurulamadı...");
+                    status.fadeIn(2000,()=>{
+                        setTimeout(()=>{
+                            status.fadeOut(2000);
+                        },2000)
+                    });
+                });
+
+
+                // Serverden Cliente Veri Gönderme İşlemi
+                connection.on("recievemessage", (name, message) => {
+                    $("#chatbox").append(`
+                    <div class="row mt-1">
+                        <div class="col-md-5 col-sm-7">
+                        <div class="card">
+                            <div class="card-header">
+                                ${name}
+                            </div>
+                            <div class="card-body">
+                                <blockquote class="blockquote mb-0">
+                                    <p>${message}</p>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    
+                    
+                `);
+                
+                });
+
+
+                //Clientten Servere Veri Gönderme İşlemi
+                $("#button").click(()=>{
+                    let message=$("#usermessage").val();
+                    let username=$("#username").val();
+                    connection.invoke("SendMessage",username,message).catch(error=> console.log(error));
+
+                });
+
+                
+
+
+
+                //Bağlantıyı Başlatma Fonksiyonu
+                async function start()
+                {
+                    try{
+                        await connection.start();
+                    }catch(error){
+                        setTimeout(()=>start(),2000);
+                    }
+                }
+            });
+
+          
+
+    </script>
+
+
+    <style>
+        /* Chatbox için alt boşluk ayarı */
+        #chatbox {
+            overflow-y: auto; /* İçerik taşarsa kaydırma çubuğu eklenir */
+            max-height: calc(100vh - 14vh); /* Maksimum yükseklik ayarı */
+        }
+    </style>
+
+<!--Burada Bootstrap'i Projeye Ekliyoruz-->
+<link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+
+</head>
+
+
+
+<body class="container-fluid p-0 m-0 ">
+    <!--Bağlantı Durumunu Gösteren Alert-->
+    <div class="row m-3 text-center">
+        <div class="col"><button class="btn btn-secondary d-block opacity-50" id="hidden">Gizle</button></div>
+        <div class="" role="alert" id="status" style="display: none"></div>
+        <div class="col align-self-end"><h5 class="d-none d-sm-block" style="text-align: end;">SignalR Basics-UmutGüven</h5></div>
+    </div>
+    <!--Bağlantı Durumunu Gösteren Alert Son-->
+
+    <!--Mesajların Göründüğü Container-->
+    <div class="row m-3 p-3 border rounded" id="chatbox" style="background-color: rgb(231, 248, 242);">
+       
+    </div>
+    <!--Mesajların Göründüğü Container Son-->
+
+    <!--Mesaj Gönderme Formu-->
+  
+        
+        <div class="form-group mx-sm-3 mb-2 row border rounded p-2 fixed-bottom ps-4 pe-5 " id="form" style="background-color: rgb(231, 248, 242);">
+          <label for="inputPassword2" class="sr-only" >Mesaj Gönder</label>
+          <input type="text" class="form-control col-sm  m-2 " id="username" placeholder="Kullanıcı Adını Gir">
+          <input type="text" class="form-control col-sm  m-2" id="usermessage" placeholder="Mesajınızı Girin">
+          <button class="btn btn-success mb-2 col-md-2 col-sm m-2" id="button">Gönder</button>
+        </div>
+        
+    
+    
+
+
+
+    <!--Bootstrap'i Projeye Ekleme-->
+    <script src="bootstrap/bootstrap.min.js"></script>
+    <script src="hide.js"></script>
+</body>
+</html>

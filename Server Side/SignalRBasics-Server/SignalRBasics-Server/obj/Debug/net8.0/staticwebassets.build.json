@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "boLyuukQkx0pCOy1ZO96XO/CxVJevPpVMRYDOZQ22lc=",
+  "Source": "SignalRBasics-Server",
+  "BasePath": "_content/SignalRBasics-Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
