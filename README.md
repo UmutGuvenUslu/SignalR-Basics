@@ -1,21 +1,17 @@
-# SignalR-Basics
+# SignalR Basics
 
-ASP.NET Core SignalR'ın temellerini gösteren küçük bir gerçek zamanlı sohbet örneği. Bir istemcinin gönderdiği mesaj, bağlı tüm istemcilere anında iletilir.
+A small real-time chat example that shows the basics of ASP.NET Core SignalR. A message sent by one client reaches every connected client instantly.
 
-![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)
-![SignalR](https://img.shields.io/badge/ASP.NET%20Core-SignalR-512BD4)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+## What it shows
 
-## Neyi gösteriyor?
+- Defining a hub and broadcasting to every client with `Clients.All`
+- Calling a hub method from the JavaScript client (`connection.invoke`)
+- Listening for messages from the server (`connection.on`)
+- Reconnecting automatically and showing the connection status to the user
 
-- Hub tanımlama ve `Clients.All` ile tüm istemcilere yayın yapma
-- JavaScript istemcisinden hub metodu çağırma (`connection.invoke`)
-- Sunucudan gelen mesajı dinleme (`connection.on`)
-- Otomatik yeniden bağlanma ve bağlantı durumunu kullanıcıya gösterme
+## Running it
 
-## Çalıştırma
-
-[.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) gerekir.
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```bash
 git clone https://github.com/UmutGuvenUslu/SignalR-Basics.git
@@ -23,19 +19,19 @@ cd "SignalR-Basics/Server Side/SignalRBasics-Server/SignalRBasics-Server"
 dotnet run --launch-profile https
 ```
 
-Sunucu `https://localhost:7101` adresinde açılır. Ardından `Client Side/index.html` dosyasını iki ayrı sekmede açıp mesaj gönderin.
+The server runs at `https://localhost:7101`. Then open `Client Side/index.html` in two separate tabs and send a message.
 
-Tarayıcı sertifikaya güvenmezse `dotnet dev-certs https --trust` komutunu çalıştırın. Portu değiştirirseniz `index.html` içindeki hub adresini de güncelleyin.
+If the browser does not trust the certificate, run `dotnet dev-certs https --trust`. If you change the port, update the hub address in `index.html` too.
 
-## Proje yapısı
+## Project structure
 
 ```text
 Client Side/
-├── index.html           Sohbet arayüzü ve SignalR istemci kodu
-├── hide.js              Formu gösterip gizleme
-├── js/                  SignalR istemcisi ve jQuery
+├── index.html           Chat interface and SignalR client code
+├── hide.js              Shows and hides the form
+├── js/                  SignalR client and jQuery
 └── bootstrap/
 Server Side/SignalRBasics-Server/SignalRBasics-Server/
-├── Hubs/ChatHub.cs      Mesajı tüm istemcilere yayınlar
-└── Program.cs           CORS ve hub yapılandırması
+├── Hubs/ChatHub.cs      Broadcasts the message to all clients
+└── Program.cs           CORS and hub configuration
 ```
