@@ -35,3 +35,7 @@ Server Side/SignalRBasics-Server/SignalRBasics-Server/
 ├── Hubs/ChatHub.cs      Broadcasts the message to all clients
 └── Program.cs           CORS and hub configuration
 ```
+
+## License
+
+The source code is available under the [MIT License](LICENSE). The bundled Bootstrap, jQuery and SignalR client files keep their own licenses.
