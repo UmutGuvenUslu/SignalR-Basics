@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\SignalRBasics-Server.props" />
-</Project>
